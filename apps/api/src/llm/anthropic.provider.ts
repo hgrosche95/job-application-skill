@@ -16,7 +16,6 @@ export class AnthropicProvider implements LlmProvider {
     const response = await this.client.messages.create({
       model,
       max_tokens: options.maxTokens ?? 1024,
-      temperature: options.temperature,
       system: systemPrompt,
       messages: [{ role: 'user', content: userPrompt }],
     });
